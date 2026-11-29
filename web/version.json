@@ -1,11 +1,13 @@
 {
   "version": "1.0.2",
   "buildNumber": "3",
-  "buildDate": "2026-11-26",
+  "buildDate": "2026-11-29",
   "name": "Walsan",
   "packageName": "rabbaanii_portal",
   "baseHref": "/",
   "features": [
+    "Kebijakan privasi di dalam aplikasi dan halaman publik sekarang sama, termasuk data saldo dan top-up kantin",
+    "Halaman kebijakan privasi publik tersedia di https://walsan.syathiby.id/privacy-policy.html untuk Pendant Play Store",
     "Aplikasi Walsan kini punya menu Kantin: saldo & top-up anak, riwayat jajan, menu dan harga kantin, serta batas jajan harian",
     "Hutang kantin anak kini tampil lengkap dengan banner dan tombol \"Lunasi Sekarang\"",
     "Lonceng notifikasi di aplikasi Walsan: pengajuan izin, laporan kegiatan, dan pemberitahuan lain masuk ke kotak masuk",
