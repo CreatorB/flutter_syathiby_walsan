@@ -25,6 +25,12 @@ if (flutterVersionName == null) {
 
 def mapsApiKey = System.getenv("MAPS_API_KEY") ?: localProperties.getProperty("MAPS_API_KEY") ?: ""
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
     namespace = "walsan.syathiby.id"
     // Play Store: sejak 31 Agu 2026 aplikasi baru wajib target API 36.
@@ -77,10 +83,10 @@ android {
             keyPassword "android"
         }
         release {
-            storeFile file("../../keystore/creatorbe-bundle.jks")
-            storePassword "bismillah"
-            keyAlias "creatorbe"
-            keyPassword "bismillah"
+            storeFile file(keystoreProperties.getProperty("storeFile") ?: "../../keystore/creatorbe-bundle.jks")
+            storePassword keystoreProperties.getProperty("storePassword")
+            keyAlias keystoreProperties.getProperty("keyAlias") ?: "creatorbe"
+            keyPassword keystoreProperties.getProperty("keyPassword")
         }
     }
 
