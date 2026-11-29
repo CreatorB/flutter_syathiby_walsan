@@ -74,3 +74,7 @@ lib/**/*.riverpod.dart
 *.jks
 *.keystore
 !debug.keystore
+
+work/secrets/*
+!work/secrets/README.md
+!work/secrets/*.example

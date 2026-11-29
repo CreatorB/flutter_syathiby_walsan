@@ -55,6 +55,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   'Data pelanggaran: catatan pelanggaran dan poin yang diberikan.',
                   'Data tahfidz: progress hafalan Al-Qur\'an, muroja\'ah, dan nilai tasmi\'.',
                   'Data absensi makan dan tap izin (jam keluar/masuk).',
+                  'Data saldo dan top-up kantin: nama anak, nomor HP wali, nama pengirim, rekening tujuan, tanggal transfer, nominal, catatan, serta foto bukti transfer yang diunggah wali.',
                   'Token notifikasi Firebase Cloud Messaging (FCM) untuk pengiriman notifikasi push ke perangkat Anda.',
                 ],
               ),
