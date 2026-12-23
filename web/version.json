@@ -1,7 +1,7 @@
 {
   "version": "1.0.2",
   "buildNumber": "3",
-  "buildDate": "2026-11-29",
+  "buildDate": "2026-12-23",
   "name": "Walsan",
   "packageName": "rabbaanii_portal",
   "baseHref": "/",
@@ -24,5 +24,6 @@
     "27 Okt 2026: penolakan pendaftaran memakai errCode '02' dan pesan berarah aksi",
     "27 Okt 2026: banner 'anak ini sudah punya N wali' di layar Pendaftaran & Tambah Santri",
     "29 Okt 2026: 'Kegiatan Asrama', 'Aktivitas Santri', dan 'Libur Santri' disembunyikan sementara karena belum ada operator yang standby. Menu 'Aktivitas Santri' (Kegiatan Sekolah/Tahfidz/Makan) tetap ada"
-  ]
+  ],
+  "buildStamp": "1.0.2-767fdd19"
 }

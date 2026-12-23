@@ -78,3 +78,6 @@ lib/**/*.riverpod.dart
 work/secrets/*
 !work/secrets/README.md
 !work/secrets/*.example
+
+# Salinan web/version.json saat build (lihat tool/set_build_stamp.py)
+assets/version.json
