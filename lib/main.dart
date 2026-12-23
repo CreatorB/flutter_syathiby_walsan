@@ -9,6 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:rabbaanii_portal/app.dart';
 import 'package:rabbaanii_portal/firebase_options.dart';
+import 'package:rabbaanii_portal/utils/web_bundle_refresh.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'di/providers.dart';
@@ -37,6 +38,12 @@ Future<void> main() async {
       ),
     ),
   );
+
+  if (kIsWeb) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      WebBundleRefresh.ensureFreshBundle();
+    });
+  }
 }
 
 Future<void> _initFirebase() async {
