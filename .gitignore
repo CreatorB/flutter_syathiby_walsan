@@ -85,3 +85,7 @@ assets/version.json
 
 # Konfigurasi agen lokal
 CLAUDE.md
+
+# Hasil rilis AAB per versi (jangan masuk repo public)
+release/
+*.aab
