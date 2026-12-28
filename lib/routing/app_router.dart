@@ -36,27 +36,15 @@ import 'package:rabbaanii_portal/utils/adaptive_scaffold.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:rabbaanii_portal/presentation/analytics/analytics_dashboard_screen.dart';
 
-import '../models/prayer/hadith/book_response.dart';
-import '../models/prayer/surah/surah.dart';
 import '../presentation/activity/school_activity_screen.dart';
 import '../presentation/guest/guest_news_screen.dart';
 import '../presentation/guest/guest_prayer_screen.dart';
 import '../presentation/guest/guest_shell.dart';
 import '../presentation/guest/guest_user_screen.dart';
 import '../presentation/holiday/holiday_screen.dart';
-import '../presentation/not_found/not_found_screen.dart';
+import '../presentation/ibadah/ibadah_screen.dart';
 import '../presentation/notifikasi/notifikasi_detail_screen.dart';
 import '../presentation/notifikasi/notifikasi_screen.dart';
-import '../presentation/prayer/ayah_screen.dart';
-import '../presentation/prayer/book_screen.dart';
-import '../presentation/prayer/dhikr_screen.dart';
-import '../presentation/prayer/hadith_screen.dart';
-import '../presentation/prayer/murottal_screen.dart';
-import '../presentation/prayer/pray_screen.dart';
-import '../presentation/prayer/prayer_screen.dart';
-import '../presentation/prayer/prayer_time_screen.dart';
-import '../presentation/prayer/qibla_compass_screen.dart';
-import '../presentation/prayer/surah_screen.dart';
 import '../presentation/privacy_policy/about_us_screen.dart';
 import '../presentation/privacy_policy/agreement_screen.dart';
 import '../presentation/privacy_policy/privacy_policy_screen.dart';
@@ -68,7 +56,6 @@ import '../presentation/saldo/saldo_topup_screen.dart';
 import '../presentation/saldo/topup_form_screen.dart';
 import '../presentation/score/student_score_detail_screen.dart';
 import '../presentation/tv/tv_screen.dart';
-import '../presentation/webview/webview_screen.dart';
 import '../presentation/wordpress/wp_post_detail_screen.dart';
 
 part 'app_router.g.dart';
@@ -81,18 +68,8 @@ enum AppRoute {
   news,
   prayer,
   setting,
-  hadith,
-  prayerTime,
-  qibla,
-  dhikr,
-  quran,
   tv,
-  murottal,
-  books,
-  ayah,
   detailNews,
-  pray,
-  qiblaMaps,
   studentPermit,
   bill,
   studentHealth,
@@ -534,74 +511,8 @@ GoRouter goRouter(GoRouterRef ref) {
               GoRoute(
                 path: '/prayer',
                 name: AppRoute.prayer.name,
-                builder: (context, state) => const PrayerScreen(),
+                builder: (context, state) => const IbadahScreen(),
                 routes: [
-                  GoRoute(
-                    path: 'time',
-                    name: AppRoute.prayerTime.name,
-                    builder: (context, state) => const PrayerTimeScreen(),
-                  ),
-                  GoRoute(
-                    path: 'quran',
-                    name: AppRoute.quran.name,
-                    builder: (context, state) => const SurahScreen(),
-                    routes: [
-                      GoRoute(
-                        path: 'ayah',
-                        name: AppRoute.ayah.name,
-                        builder: (context, state) => AyahScreen(
-                          surah: state.extra as Surah,
-                          jumpToAyahNumber: int.tryParse(
-                            '${state.uri.queryParameters['jump_to_ayah_number']}',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                      path: 'books',
-                      name: AppRoute.books.name,
-                      builder: (context, state) => const BooksScreen(),
-                      routes: [
-                        GoRoute(
-                          path: 'hadith',
-                          name: AppRoute.hadith.name,
-                          builder: (context, state) =>
-                              HadithScreen(book: state.extra as Book),
-                        ),
-                      ]),
-                  GoRoute(
-                    path: 'qibla',
-                    name: AppRoute.qibla.name,
-                    builder: (context, state) => const QiblahCompassScreen(),
-                    routes: [
-                      GoRoute(
-                        path: 'qibla-maps',
-                        name: AppRoute.qiblaMaps.name,
-                        builder: (context, state) => WebViewScreen(
-                          title: state.uri.queryParameters['title'],
-                          url: state.uri.queryParameters['url'],
-                        ),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'murottal',
-                    name: AppRoute.murottal.name,
-                    builder: (context, state) => const MurottalScreen(),
-                  ),
-                  GoRoute(
-                    path: 'dhikr',
-                    name: AppRoute.dhikr.name,
-                    builder: (context, state) => DhikrScreen(
-                      type: state.extra as DhikrType,
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'pray',
-                    name: AppRoute.pray.name,
-                    builder: (context, state) => const PrayScreen(),
-                  ),
                   GoRoute(
                     path: 'tv',
                     name: AppRoute.tv.name,

@@ -7,8 +7,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:muslim_core/muslim_core.dart';
 import 'package:rabbaanii_portal/di/providers.dart';
 import 'package:rabbaanii_portal/generated/l10n.dart';
+import 'package:rabbaanii_portal/models/muslim/walsan_prayer_time_source.dart';
+import 'package:rabbaanii_portal/presentation/ibadah/muslim_providers.dart';
 import 'package:rabbaanii_portal/res/flavor_config.dart';
 import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/routing/app_router.dart';
@@ -26,60 +29,83 @@ class MyApp extends HookConsumerWidget {
       return null;
     }, []);
 
-    return AdaptiveTheme(
-      light: FlexThemeData.light(
-        useMaterial3: true,
-        scheme: FlexScheme.greenM3,
-        transparentStatusBar: true,
-      ),
-      dark: FlexThemeData.dark(
-        useMaterial3: true,
-        scheme: FlexScheme.greenM3,
-        transparentStatusBar: true,
-      ),
-      initial: adaptiveThemeMode ?? AdaptiveThemeMode.light,
-      builder: (light, dark) => MaterialApp.router(
-        title: AppConstant.appName,
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: S.supportedLocales,
-        routerConfig: goRouter,
-        theme: light,
-        darkTheme: dark,
-        debugShowCheckedModeBanner: kDebugMode,
-        builder: (context, child) {
-          final appChild = child ?? const SizedBox.shrink();
-          // Banner environment: LOCAL (dev) dan STAGING (server uji).
-          // Build release tidak bisa memakai banner debug bawaan Flutter
-          // (CheckedModeBanner hanya hidup di mode debug), jadi banner
-          // digambar sendiri dengan tampilan yang sama (22 Nov 2026).
-          if (FlavorConfig.isLocal) {
-            return Banner(
-              message: 'LOCAL',
-              location: BannerLocation.topEnd,
-              color: Colors.red,
-              child: appChild,
-            );
-          }
-          if (FlavorConfig.isStaging) {
-            return Banner(
-              message: 'STAGING',
-              location: BannerLocation.topEnd,
-              color: const Color(0xFFFFC107),
-              textStyle: const TextStyle(
-                color: Color(0xFF000000),
-                fontWeight: FontWeight.bold,
-                fontSize: 12,
-              ),
-              child: appChild,
-            );
-          }
-          return appChild;
+    final muslimCoreConfig = useMemoized(
+      () => MuslimCoreConfig(
+        enabledMenus: const <MuslimMenu>{
+          MuslimMenu.quran,
+          MuslimMenu.hadith,
+          MuslimMenu.prayerTime,
+          MuslimMenu.qibla,
+          MuslimMenu.dhikrMorning,
+          MuslimMenu.dhikrEvening,
+          MuslimMenu.murottal,
         },
+        prayerTimeSource: WalsanPrayerTimeSource(ref.watch(dioProvider)),
+        locationProvider: WalsanLocationProvider(
+          () => ref.read(getCurrentLocationProvider.future),
+        ),
+        compassProvider: const WalsanCompassProvider(),
+      ),
+      [],
+    );
+
+    return MuslimCoreScope(
+      config: muslimCoreConfig,
+      child: AdaptiveTheme(
+        light: FlexThemeData.light(
+          useMaterial3: true,
+          scheme: FlexScheme.greenM3,
+          transparentStatusBar: true,
+        ),
+        dark: FlexThemeData.dark(
+          useMaterial3: true,
+          scheme: FlexScheme.greenM3,
+          transparentStatusBar: true,
+        ),
+        initial: adaptiveThemeMode ?? AdaptiveThemeMode.light,
+        builder: (light, dark) => MaterialApp.router(
+          title: AppConstant.appName,
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.supportedLocales,
+          routerConfig: goRouter,
+          theme: light,
+          darkTheme: dark,
+          debugShowCheckedModeBanner: kDebugMode,
+          builder: (context, child) {
+            final appChild = child ?? const SizedBox.shrink();
+            // Banner environment: LOCAL (dev) dan STAGING (server uji).
+            // Build release tidak bisa memakai banner debug bawaan Flutter
+            // (CheckedModeBanner hanya hidup di mode debug), jadi banner
+            // digambar sendiri dengan tampilan yang sama (22 Nov 2026).
+            if (FlavorConfig.isLocal) {
+              return Banner(
+                message: 'LOCAL',
+                location: BannerLocation.topEnd,
+                color: Colors.red,
+                child: appChild,
+              );
+            }
+            if (FlavorConfig.isStaging) {
+              return Banner(
+                message: 'STAGING',
+                location: BannerLocation.topEnd,
+                color: const Color(0xFFFFC107),
+                textStyle: const TextStyle(
+                  color: Color(0xFF000000),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+                child: appChild,
+              );
+            }
+            return appChild;
+          },
+        ),
       ),
     );
   }

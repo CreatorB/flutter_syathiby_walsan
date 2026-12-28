@@ -6,7 +6,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:just_audio_background/just_audio_background.dart';
 import 'package:rabbaanii_portal/app.dart';
 import 'package:rabbaanii_portal/firebase_options.dart';
 import 'package:rabbaanii_portal/utils/web_bundle_refresh.dart';
@@ -28,7 +27,7 @@ Future<void> main() async {
   }
   globalPrefs = await SharedPreferences.getInstance();
   final currentTheme = await AdaptiveTheme.getThemeMode();
-  final container = await _bootstrap(skipAudio: true);
+  final container = await _bootstrap();
 
   runApp(
     UncontrolledProviderScope(
@@ -67,7 +66,7 @@ Future<void> _initFirebase() async {
   }
 }
 
-Future<ProviderContainer> _bootstrap({bool skipAudio = false}) async {
+Future<ProviderContainer> _bootstrap() async {
   try {
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
@@ -75,20 +74,7 @@ Future<ProviderContainer> _bootstrap({bool skipAudio = false}) async {
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
     );
-    
-    if (!skipAudio) {
-      await JustAudioBackground.init(
-        androidNotificationChannelId: 'com.muslimdeveloper.edusystem.audio',
-        androidNotificationChannelName: 'Audio playback',
-        androidNotificationOngoing: true,
-      ).timeout(
-        const Duration(seconds: 10),
-        onTimeout: () {
-          debugPrint('JustAudioBackground init timeout');
-        },
-      );
-    }
-    
+
     return container;
   } catch (e) {
     debugPrint('Error during bootstrap: $e');
