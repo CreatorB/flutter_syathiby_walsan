@@ -82,3 +82,6 @@ work/secrets/*
 
 # Salinan web/version.json saat build (lihat tool/set_build_stamp.py)
 assets/version.json
+
+# Konfigurasi agen lokal
+CLAUDE.md
