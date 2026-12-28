@@ -18,8 +18,9 @@ import 'package:rabbaanii_portal/routing/app_router.dart';
 
 class MyApp extends HookConsumerWidget {
   final AdaptiveThemeMode? adaptiveThemeMode;
+  final MuslimCoreConfig? muslimCoreConfig;
 
-  const MyApp({super.key, this.adaptiveThemeMode});
+  const MyApp({super.key, this.adaptiveThemeMode, this.muslimCoreConfig});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,28 +30,21 @@ class MyApp extends HookConsumerWidget {
       return null;
     }, []);
 
-    final muslimCoreConfig = useMemoized(
-      () => MuslimCoreConfig(
-        enabledMenus: const <MuslimMenu>{
-          MuslimMenu.quran,
-          MuslimMenu.hadith,
-          MuslimMenu.prayerTime,
-          MuslimMenu.qibla,
-          MuslimMenu.dhikrMorning,
-          MuslimMenu.dhikrEvening,
-          MuslimMenu.murottal,
-        },
+    final setelan = muslimCoreConfig ??
+        const MuslimCoreConfig(enabledMenus: <MuslimMenu>{});
+    final config = useMemoized(
+      () => setelan.copyWith(
         prayerTimeSource: WalsanPrayerTimeSource(ref.watch(dioProvider)),
         locationProvider: WalsanLocationProvider(
           () => ref.read(getCurrentLocationProvider.future),
         ),
         compassProvider: const WalsanCompassProvider(),
       ),
-      [],
+      [setelan],
     );
 
     return MuslimCoreScope(
-      config: muslimCoreConfig,
+      config: config,
       child: AdaptiveTheme(
         light: FlexThemeData.light(
           useMaterial3: true,

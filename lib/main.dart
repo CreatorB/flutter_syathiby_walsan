@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:muslim_core/muslim_core.dart';
 import 'package:rabbaanii_portal/app.dart';
 import 'package:rabbaanii_portal/firebase_options.dart';
 import 'package:rabbaanii_portal/utils/web_bundle_refresh.dart';
@@ -28,12 +29,14 @@ Future<void> main() async {
   globalPrefs = await SharedPreferences.getInstance();
   final currentTheme = await AdaptiveTheme.getThemeMode();
   final container = await _bootstrap();
+  final muslimCoreConfig = await _muatSetelanIslam();
 
   runApp(
     UncontrolledProviderScope(
       container: container,
       child: MyApp(
         adaptiveThemeMode: currentTheme,
+        muslimCoreConfig: muslimCoreConfig,
       ),
     ),
   );
@@ -42,6 +45,15 @@ Future<void> main() async {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       WebBundleRefresh.ensureFreshBundle();
     });
+  }
+}
+
+Future<MuslimCoreConfig> _muatSetelanIslam() async {
+  try {
+    return await MuslimCoreConfig.loadFromAsset('assets/muslim_core.json');
+  } catch (error) {
+    debugPrint('Setelan Islam gagal dibaca: $error');
+    return const MuslimCoreConfig(enabledMenus: <MuslimMenu>{});
   }
 }
 

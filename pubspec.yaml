@@ -200,6 +200,7 @@ flutter:
   assets:
     - .env
     - assets/fonts/
+    - assets/muslim_core.json
     - assets/icon/
     - assets/images/
     - assets/json/
