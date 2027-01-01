@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:rabbaanii_portal/res/colors.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
-  static const _lastUpdated = '28 Juli 2026';
+  static const _lastUpdated = '1 Januari 2027 — Versi 2.0';
   static const _appName = 'Walsan — Rabbaanii Portal Syathiby';
   static const _developer =
-      'Ma\'had Tahfizh al-Qur\'an al-Imam as-Syathiby, Cileungsi, Bogor';
+      'Ma\'had Tahfizh Al-Qur\'an Al-Imam Asy-Syathiby, Cileungsi, Bogor';
 
   @override
   Widget build(BuildContext context) {
@@ -24,137 +23,291 @@ class PrivacyPolicyScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _HeaderCard(
+              const _HeaderCard(
                 appName: _appName,
                 lastUpdated: _lastUpdated,
                 developer: _developer,
               ),
               const SizedBox(height: 24),
-              _Section(
+              const _Paragraph(
+                'Ma\'had Tahfizh Al-Qur\'an Al-Imam Asy-Syathiby ("Ma\'had" atau '
+                '"kami") adalah lembaga pendidikan tahfizh dan diniyyah jenjang '
+                'SMP dan SMA yang beroperasi di Kp. Tengah, Cileungsi, Kabupaten '
+                'Bogor, Jawa Barat 16820. Ma\'had bertindak sebagai pengendali '
+                'data pribadi atas data yang dikumpulkan melalui layanan yang '
+                'kami sediakan.',
+              ),
+              const _Section(
                 number: '1',
-                title: 'Pendahuluan',
-                body:
-                    'Aplikasi $_appName (selanjutnya disebut "Aplikasi") adalah '
-                    'aplikasi portal orang tua/wali yang disediakan oleh $_developer '
-                    '(selanjutnya disebut "Kami") untuk memantau perkembangan '
-                    'santri/anak di pesantren. Kebijakan Privasi ini menjelaskan '
-                    'data apa saja yang kami kumpulkan, bagaimana kami '
-                    'menggunakannya, dan hak-hak Anda sebagai pengguna.',
+                title: 'Layanan yang dicakup',
+                children: [
+                  _Paragraph('Kebijakan ini berlaku untuk:'),
+                  _BulletList(
+                    [
+                      'Situs web syathiby.id.',
+                      'Aplikasi Android Syathiby (id.syathiby.app) untuk tenaga '
+                          'pengajar dan karyawan.',
+                      'Aplikasi Android Walsan (walsan.syathiby.id) untuk wali '
+                          'santri.',
+                      'Versi web kedua aplikasi di aplikasi.syathiby.id/web dan '
+                          'walsan.syathiby.id.',
+                      'Portal pendaftaran PSB di psb.syathiby.id untuk calon '
+                          'santri.',
+                    ],
+                    ordered: true,
+                  ),
+                ],
               ),
-              _Section(
+              const _Section(
                 number: '2',
-                title: 'Data yang Kami Kumpulkan',
-                body:
-                    'Untuk keperluan layanan, kami mengumpulkan data-data berikut '
-                    'melalui input wali dan input dari sistem internal pesantren:',
-                bullets: const [
-                  'Data profil wali: nama lengkap, alamat email, nomor telepon/WhatsApp, dan password (disimpan terenkripsi).',
-                  'Data anak/santri: nama lengkap, kelas, asrama, dan foto profil (diambil dari sistem internal pesantren).',
-                  'Data izin: tanggal, jenis izin, alasan, lampiran foto, dan status persetujuan.',
-                  'Data kesehatan: catatan kunjungan klinik, obat yang diberikan, dan diagnosa umum.',
-                  'Data pelanggaran: catatan pelanggaran dan poin yang diberikan.',
-                  'Data tahfidz: progress hafalan Al-Qur\'an, muroja\'ah, dan nilai tasmi\'.',
-                  'Data absensi makan dan tap izin (jam keluar/masuk).',
-                  'Data saldo dan top-up kantin: nama anak, nomor HP wali, nama pengirim, rekening tujuan, tanggal transfer, nominal, catatan, serta foto bukti transfer yang diunggah wali.',
-                  'Token notifikasi Firebase Cloud Messaging (FCM) untuk pengiriman notifikasi push ke perangkat Anda.',
+                title: 'Data yang kami kumpulkan',
+                children: [
+                  _Paragraph(
+                    'a. Data yang Anda berikan sendiri. Nama lengkap, '
+                    'NIP/NUPTD/NIS/NISN, NIK, nama orang tua atau wali dan '
+                    'hubungan keluarga, alamat, nomor telepon dan WhatsApp, '
+                    'alamat email, nama pengguna, kata sandi (disimpan dalam '
+                    'bentuk ringkasan/hash, bukan sebagai teks biasa), foto '
+                    'profil, berkas yang Anda unggah (misalnya foto KTP orang '
+                    'tua atau bukti transfer), dan isian formulir seperti '
+                    'permintaan izin, absensi, serta penilaian hafalan dan '
+                    'dzikir.',
+                  ),
+                  _Paragraph(
+                    'b. Data yang dikumpulkan otomatis. Model perangkat, merek '
+                    'perangkat, versi sistem operasi, nama dan versi aplikasi, '
+                    'platform, jenis perangkat (fisik atau emulator), bahasa '
+                    'dan zona waktu perangkat, pengenal perangkat, token '
+                    'notifikasi push, log galat aplikasi, waktu akses, dan '
+                    'alamat IP. Walsan tidak mengirim pengenal perangkat, '
+                    'sedangkan aplikasi staff mengirimkannya untuk keperluan '
+                    'catatan keamanan.',
+                  ),
+                  _Paragraph('c. Data dari sensor dan izin perangkat.'),
+                  _BulletList(
+                    [
+                      'Lokasi (GPS): dipakai saat absensi untuk memastikan '
+                          'kehadiran berada di area sekolah pada jam yang '
+                          'ditentukan. Mode absensi Wi-Fi dikenali dari '
+                          'koordinat khusus yang dikombinasikan dengan '
+                          'pemeriksaan alamat IP publik Anda, dan tidak '
+                          'memakai nama jaringan (SSID).',
+                      'Alamat IP publik: dikirim ke layanan pembacaan IP pihak '
+                          'ketiga (ipify.org, ipapi.co, api.ip.sb) untuk '
+                          'memeriksa apakah Anda berada di jaringan Wi-Fi '
+                          'sekolah saat absensi. Alamat IP tersebut tidak '
+                          'disimpan oleh layanan tersebut.',
+                      'Kamera dan berkas galeri: dipakai bila Anda memilih '
+                          'mengunggah foto berkas atau bukti. Mikrofon dipakai '
+                          'hanya untuk rekaman yang Anda mulai sendiri.',
+                      'Sidik jari atau biometrik (aplikasi staff): bila Anda '
+                          'mengaktifkannya, biometrik hanya dipakai sebagai '
+                          'konfirmasi lokal di perangkat Anda dan tidak '
+                          'dikirim ke server.',
+                      'Penyimpanan lokal aplikasi: menyimpan token sesi agar '
+                          'Anda tidak perlu login ulang. Jika Anda memilih '
+                          'opsi "ingat saya", kredensial login disimpan di '
+                          'perangkat Anda agar tidak perlu mengetik ulang.',
+                    ],
+                    indent: 12,
+                  ),
+                  _Paragraph(
+                    'd. Data kehadiran dan akademik. Catatan absensi (waktu, '
+                    'metode, lokasi, alasan), izin keluar-masuk, transaksi '
+                    'kantin, jadwal pelajaran, pengumuman, serta rekap '
+                    'hafalan, dzikir, nilai, kesehatan, dan pelanggaran.',
+                  ),
                 ],
               ),
-              _Section(
+              const _Section(
                 number: '3',
-                title: 'Tujuan Penggunaan Data',
-                body:
-                    'Data yang dikumpulkan digunakan untuk:',
-                bullets: const [
-                  'Autentikasi wali agar hanya wali sah yang dapat mengakses data anaknya.',
-                  'Menampilkan progress pendidikan, kesehatan, dan pelanggaran anak secara real-time.',
-                  'Mengirim notifikasi push terkait izin, pelanggaran, dan informasi penting pesantren.',
-                  'Memfasilitasi pengajuan izin, penjemputan, dan komunikasi wali dengan pesantren.',
-                  'Penyusunan laporan berkala untuk wali dan manajemen pesantren.',
+                title: 'Tujuan penggunaan data',
+                children: [
+                  _BulletList(
+                    [
+                      'Menyediakan, memelihara, dan meningkatkan layanan.',
+                      'Memverifikasi kehadiran (absensi) dan menerapkan aturan '
+                          'Ma\'had.',
+                      'Memproses izin, penggantian kelas, dan layanan untuk '
+                          'wali.',
+                      'Mengirim pengumuman dan notifikasi penting.',
+                      'Menjaga keamanan akun dan mencatat aktivitas penting.',
+                      'Menyusun laporan administrasi dan rekap yang dibutuhkan '
+                          'sekolah.',
+                      'Meningkatkan kualitas aplikasi dan layanan.',
+                    ],
+                  ),
                 ],
               ),
-              _Section(
+              const _Section(
                 number: '4',
-                title: 'Layanan Pihak Ketiga',
-                body:
-                    'Aplikasi menggunakan layanan pihak ketiga terpercaya untuk '
-                    'menyediakan fitur tertentu. Pihak ketiga tersebut hanya '
-                    'menerima data minimum yang diperlukan untuk layanannya:',
-                bullets: const [
-                  'Google Firebase Authentication — untuk autentikasi wali (email & password).',
-                  'Google Firebase Cloud Messaging (FCM) — untuk mengirim notifikasi push ke perangkat wali. FCM memerlukan token perangkat yang dihasilkan oleh Google Play Services / Apple Push Notification Service.',
-                  'Google Analytics for Firebase (opsional, jika diaktifkan) — statistik penggunaan aplikasi anonim.',
+                title: 'Pihak ketiga',
+                children: [
+                  _Paragraph(
+                    'Kami tidak menjual, menukar, atau menyewakan data pribadi '
+                    'Anda. Data hanya dibagikan kepada:',
+                  ),
+                  _BulletList(
+                    [
+                      'Google: Firebase Cloud Messaging untuk notifikasi push, '
+                          'Firebase Crashlytics untuk laporan galat aplikasi, '
+                          'Google Maps untuk menampilkan peta lokasi, dan '
+                          'Google Play Services sebagai layanan dasar '
+                          'perangkat.',
+                      'Brevo: mengirim email kode verifikasi saat wali lupa '
+                          'kata sandi.',
+                      'Layanan pembacaan IP pihak ketiga (ipify.org, ipapi.co, '
+                          'api.ip.sb): memeriksa alamat IP publik saat absensi '
+                          'mode Wi-Fi.',
+                      'Penyedia jadwal sholat, kalender hijriah, dan audios '
+                          'Al-Qur\'an (equran.id, use.apiindonesia.id, '
+                          'cdn.islamic.network), serta konten dari syathiby.id, '
+                          'untuk mengisi fitur doa, jadwal, dan materi di '
+                          'aplikasi.',
+                      'Google Play Store: statistik pemasangan dan pembaruan '
+                          'yang dikumpulkan Google sebagai toko aplikasi.',
+                      'Penyedia hosting dan server yang menyimpan data aplikasi '
+                          '(VPS HestiaCP dan cPanel), terikat kewajiban '
+                          'kerahasiaan.',
+                      'Plugin WordPress di situs kami: Elementor untuk '
+                          'tampilan halaman dan Complianz untuk banner '
+                          'persetujuan cookie. Plugin tersebut tidak menerima '
+                          'data pribadi Anda.',
+                      'Pejabat berwenang atau pihak lain berdasarkan '
+                          'persetujuan Anda atau kewajiban hukum.',
+                    ],
+                  ),
                 ],
-                footer:
-                    'Kami TIDAK menjual, menyewakan, atau membagikan data wali atau '
-                    'santri kepada pihak ketiga untuk keperluan pemasaran atau '
-                    'periklanan.',
               ),
-              _Section(
+              const _Section(
                 number: '5',
-                title: 'Hak Anda sebagai Wali',
-                body:
-                    'Sebagai wali, Anda memiliki hak-hak berikut:',
-                bullets: const [
-                  'Hak akses: Anda dapat melihat semua data anak Anda yang tersimpan di Aplikasi.',
-                  'Hak koreksi: Anda dapat menghubungi pesantren untuk memperbaiki data wali yang tidak akurat.',
-                  'Hak hapus: Anda dapat mengajukan permintaan untuk menghapus akun wali. Setelah akun dihapus, data wali dan akses ke data anak akan dinonaktifkan, namun data historis pesantren (akademik, pelanggaran) tetap disimpan sesuai kebijakan internal pesantren.',
-                  'Hak menarik persetujuan: Anda dapat berhenti menggunakan Aplikasi kapan saja dengan menghapus Aplikasi dari perangkat Anda.',
-                  'Hak bertanya: Anda dapat menghubungi Kami untuk pertanyaan apapun terkait data pribadi (kontak di bagian 9).',
+                title: 'Cookie',
+                children: [
+                  _Paragraph(
+                    'Situs kami menggunakan cookie esensial (sesi login panel dan '
+                    'banner persetujuan cookie) serta cookie teknis dari '
+                    'penyedia jaringan untuk keamanan. Sebelum Anda '
+                    'menyetujui cookie, banner memblokir cookie non-esensial. '
+                    'Tidak ada cookie iklan pihak ketiga yang memprofilkan '
+                    'Anda. API yang dipakai aplikasi tidak memakai cookie. '
+                    'Cookie dapat Anda hapus atau atur melalui pengaturan '
+                    'browser.',
+                  ),
                 ],
               ),
-              _Section(
+              const _Section(
                 number: '6',
-                title: 'Penyimpanan dan Keamanan Data',
-                body:
-                    'Data disimpan di server internal Ma\'had (pusat data Ma\'had '
-                    'Tahfizh al-Qur\'an al-Imam as-Syathiby) yang terletak di '
-                    'Cileungsi, Bogor, Indonesia. Kami menerapkan langkah-langkah '
-                    'keamanan berikut untuk melindungi data Anda:',
-                bullets: const [
-                  'Password wali disimpan dalam bentuk hash terenkripsi (bukan plaintext).',
-                  'Koneksi antara Aplikasi dan server menggunakan HTTPS/TLS.',
-                  'Akses ke server dibatasi hanya untuk staff pesantren yang berwenang.',
-                  'Backup database dilakukan secara berkala untuk mencegah kehilangan data.',
+                title: 'Retensi dan penghapusan',
+                children: [
+                  _BulletList(
+                    [
+                      'Data akun dan data akademik disimpan selama Anda masih '
+                          'terhubung dengan Ma\'had (tenaga pengajar, '
+                          'karyawan, atau wali santri) dan selama periode '
+                          'arsip yang diperlukan untuk keperluan administrasi '
+                          'sekolah.',
+                      'Data absensi, izin, dan rekap disimpan sesuai kebutuhan '
+                          'administrasi dan rekap sekolah; data absensi yang '
+                          'tidak lagi terhubung dihapus ke arsip, bukan '
+                          'dibuang.',
+                      'Berkas yang Anda unggah (foto berkas, bukti transfer, dan '
+                          'sejenisnya) dihapus dari server paling lama 3 bulan '
+                          'setelah diunggah, sementara catatan auditnya tetap '
+                          'disimpan.',
+                      'Catatan aktivitas dan log teknis dibersihkan secara '
+                          'berkala (catatan aktivitas yang berhasil disimpan '
+                          'sekitar 1 tahun).',
+                      'Permintaan penghapusan, koreksi, atau penyalinan data '
+                          'dapat diajukan melalui kontak di bagian 11. '
+                          'Pengajuan diproses manual oleh pengelola Ma\'had.',
+                    ],
+                  ),
                 ],
-                footer:
-                    'Data anak akan disimpan selama anak terdaftar sebagai '
-                    'santri aktif di pesantren dan akan diarsipkan setelah '
-                    'anak lulus/keluar sesuai kebijakan internal pesantren.',
               ),
-              _Section(
+              const _Section(
                 number: '7',
-                title: 'Anak di Bawah 13 Tahun',
-                body:
-                    'Aplikasi ini tidak ditujukan untuk digunakan langsung oleh '
-                    'anak di bawah 13 tahun. Semua data anak dikelola melalui '
-                    'wali sah (orang tua/wali yang berwenang). Dengan '
-                    'menggunakan Aplikasi ini, Anda sebagai wali menyatakan '
-                    'bahwa Anda adalah orang tua/wali sah dari anak yang '
-                    'datanya ditampilkan.',
+                title: 'Keamanan',
+                children: [
+                  _Paragraph(
+                    'Seluruh layanan memakai HTTPS. Kata sandi disimpan dalam '
+                    'bentuk ringkasan (hash) dan tidak ditampilkan kembali '
+                    'kepada siapa pun. Akses dibatasi berdasarkan peran, '
+                    'aktivitas penting tercatat pada log audit, dan data '
+                    'dicadangkan secara berkala. Tidak ada metode penyimpanan '
+                    'atau pengiriman yang 100% aman; bila terjadi insiden yang '
+                    'berdampak pada data Anda, kami akan memberitahukan pihak '
+                    'terdampak sesuai kewajiban hukum.',
+                  ),
+                ],
               ),
-              _Section(
+              const _Section(
                 number: '8',
-                title: 'Perubahan Kebijakan Privasi',
-                body:
-                    'Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke '
-                    'waktu untuk mencerminkan perubahan praktik atau karena '
-                    'alasan operasional, hukum, atau regulasi. Versi terbaru '
-                    'selalu tersedia di halaman ini. Perubahan material akan '
-                    'dikomunikasikan melalui notifikasi dalam Aplikasi atau '
-                    'saluran komunikasi pesantren.',
+                title: 'Privasi anak',
+                children: [
+                  _Paragraph(
+                    'Sebagian data yang kami proses adalah data santri (anak di '
+                    'bawah 18 tahun): identitas, NIK orang tua, alamat, foto, '
+                    'serta data kehadiran, hafalan, dan kesehatan. Data '
+                    'tersebut dikumpulkan dalam rangka pendidikan atas nama '
+                    'orang tua atau wali yang menjadi pemohon akun. Pada '
+                    'pendaftaran PSB, orang tua atau wali menyatakan sebagai '
+                    'penanggung jawab dan menyetujui pemrosesan data tersebut '
+                    'ketika mengisi dan mengirim formulir. Kami tidak '
+                    'menggunakan data anak untuk iklan, profilasi, atau '
+                    'penjualan data. Orang tua atau wali dapat meminta koreksi '
+                    'atau penghapusan data anak melalui kontak di bagian 11.',
+                  ),
+                ],
               ),
-              _Section(
+              const _Section(
                 number: '9',
-                title: 'Hubungi Kami',
-                body:
-                    'Jika Anda memiliki pertanyaan, keluhan, atau permintaan '
-                    'terkait Kebijakan Privasi atau data pribadi Anda, silakan '
-                    'hubungi kami melalui:',
-                bullets: const [
-                  'Lembaga: $_developer',
-                  'Alamat: Cileungsi, Kabupaten Bogor, Jawa Barat, Indonesia',
-                  'Website: syathiby.id',
-                  'Email & nomor kontak resmi: tersedia di website resmi Ma\'had.',
+                title: 'Hak Anda',
+                children: [
+                  _Paragraph('Anda berhak:'),
+                  _BulletList(
+                    [
+                      'melihat data yang kami simpan tentang Anda;',
+                      'memperbaikinya bila tidak akurat;',
+                      'meminta penghapusan data;',
+                      'menarik persetujuan yang sebelumnya Anda berikan;',
+                      'membatasi sebagian pemrosesan data; dan',
+                      'meminta salinan data dalam format yang dapat dibaca.',
+                    ],
+                    ordered: true,
+                  ),
+                  _Paragraph(
+                    'Pengajuan dikirim ke surel pada bagian 11 dan kami proses '
+                    'paling lambat 30 hari kerja. Sebagian data dapat Anda '
+                    'ubah sendiri melalui aplikasi.',
+                  ),
+                ],
+              ),
+              const _Section(
+                number: '10',
+                title: 'Perubahan kebijakan',
+                children: [
+                  _Paragraph(
+                    'Kami dapat memperbarui kebijakan ini sesuai kebutuhan. '
+                    'Tanggal berlaku dan nomor versi tertera di bagian atas '
+                    'halaman ini. Perubahan penting kami memberitahukan melalui '
+                    'aplikasi atau situs. Versi sebelumnya dapat diminta kepada '
+                    'kami.',
+                  ),
+                ],
+              ),
+              const _Section(
+                number: '11',
+                title: 'Kontak',
+                children: [
+                  _BulletList(
+                    [
+                      'Surel: syathibyofficial@gmail.com',
+                      'Telepon atau WhatsApp: 08598601575',
+                      'Situs: syathiby.id/kontak',
+                      'Alamat: Kp. Tengah, Cileungsi, Kabupaten Bogor, Jawa '
+                          'Barat 16820, Indonesia',
+                    ],
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -171,7 +324,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Dengan menggunakan Aplikasi $_appName, '
-                        'Anda menyetujui Kebijakan Privasi ini.',
+                        'anda menyetujui Kebijakan Privasi ini.',
                         style: TextStyle(
                           fontSize: 13,
                           color: colorScheme.onSurface,
@@ -274,11 +427,13 @@ class _HeaderCard extends StatelessWidget {
                 color: colorScheme.onPrimaryContainer.withOpacity(0.7),
               ),
               const SizedBox(width: 4),
-              Text(
-                'Terakhir diperbarui: $lastUpdated',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colorScheme.onPrimaryContainer.withOpacity(0.7),
+              Expanded(
+                child: Text(
+                  'Berlaku sejak: $lastUpdated',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: colorScheme.onPrimaryContainer.withOpacity(0.7),
+                  ),
                 ),
               ),
             ],
@@ -293,16 +448,12 @@ class _Section extends StatelessWidget {
   const _Section({
     required this.number,
     required this.title,
-    required this.body,
-    this.bullets,
-    this.footer,
+    required this.children,
   });
 
   final String number;
   final String title;
-  final String body;
-  final List<String>? bullets;
-  final String? footer;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
@@ -345,22 +496,77 @@ class _Section extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            body,
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.55,
-              color: colorScheme.onSurface.withOpacity(0.85),
-            ),
-          ),
-          if (bullets != null && bullets!.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            ...bullets!.map(
-              (b) => Padding(
-                padding: const EdgeInsets.only(left: 4, bottom: 6),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+class _Paragraph extends StatelessWidget {
+  const _Paragraph(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 14,
+          height: 1.55,
+          color: colorScheme.onSurface.withOpacity(0.85),
+        ),
+      ),
+    );
+  }
+}
+
+class _BulletList extends StatelessWidget {
+  const _BulletList(
+    this.items, {
+    this.ordered = false,
+    this.indent = 0,
+  });
+
+  final List<String> items;
+  final bool ordered;
+  final int indent;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(left: indent.toDouble(), bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (int i = 0; i < items.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(left: 4, bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (ordered)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1, right: 6),
+                      child: SizedBox(
+                        width: 18,
+                        child: Text(
+                          '${i + 1}.',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.5,
+                            fontWeight: FontWeight.w600,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
                     Padding(
                       padding: const EdgeInsets.only(top: 6, right: 8),
                       child: Container(
@@ -372,33 +578,19 @@ class _Section extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        b,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          height: 1.5,
-                          color: colorScheme.onSurface.withOpacity(0.85),
-                        ),
+                  Expanded(
+                    child: Text(
+                      items[i],
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.5,
+                        color: colorScheme.onSurface.withOpacity(0.85),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          ],
-          if (footer != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              footer!,
-              style: TextStyle(
-                fontSize: 13.5,
-                height: 1.5,
-                fontStyle: FontStyle.italic,
-                color: colorScheme.onSurface.withOpacity(0.75),
-              ),
-            ),
-          ],
         ],
       ),
     );

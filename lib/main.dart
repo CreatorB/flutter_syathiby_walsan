@@ -9,6 +9,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:muslim_core/muslim_core.dart';
 import 'package:rabbaanii_portal/app.dart';
 import 'package:rabbaanii_portal/firebase_options.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
+import 'package:rabbaanii_portal/utils/shared_preferences_helper.dart';
 import 'package:rabbaanii_portal/utils/web_bundle_refresh.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,6 +83,7 @@ Future<void> _initFirebase() async {
 Future<ProviderContainer> _bootstrap() async {
   try {
     final prefs = await SharedPreferences.getInstance();
+    RememberedSession(SharedPreferencesHelper(prefs)).purgeLegacyPassword();
     final container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),

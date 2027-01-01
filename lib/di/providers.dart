@@ -6,8 +6,8 @@ import 'package:logger/logger.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:rabbaanii_portal/models/user/login.dart';
 import 'package:rabbaanii_portal/res/environment_config.dart';
-import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/utils/logging_interceptor.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:rabbaanii_portal/utils/response_interceptor.dart';
 import 'package:rabbaanii_portal/utils/shared_preferences_helper.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -27,9 +27,9 @@ LoggingInterceptor loggingInterceptor(LoggingInterceptorRef ref) {
 
 @riverpod
 Login? getCurrentUser(GetCurrentUserRef ref) {
-  final json = ref
-      .watch(sharedPreferencesHelperProvider)
-      .getObject<Map<String, dynamic>>(AppConstant.keyLoginSession);
+  final json = RememberedSession(
+    ref.watch(sharedPreferencesHelperProvider),
+  ).activeSession();
   if (json == null) return null;
   final currentUser = Login.fromJson(json);
   return currentUser;

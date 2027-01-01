@@ -9,6 +9,7 @@ import 'package:rabbaanii_portal/routing/app_router.dart';
 import 'package:rabbaanii_portal/utils/custom_avatar_widget.dart';
 import 'package:rabbaanii_portal/utils/extension/color.dart';
 import 'package:rabbaanii_portal/utils/extension/typography.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import 'account_controller.dart';
@@ -177,9 +178,7 @@ class SettingScreen extends HookConsumerWidget {
                   onPressed: () async {
                     final pref = ref.read(sharedPreferencesHelperProvider);
                     await pref.remove(AppConstant.keyLoginSession);
-                    await pref.remove(AppConstant.keyRememberMe);
-                    await pref.remove(AppConstant.keySavedPhone);
-                    await pref.remove(AppConstant.keySavedPassword);
+                    RememberedSession(pref).clear();
 
                     if (!context.mounted) return;
                     context.goNamed(AppRoute.login.name);
