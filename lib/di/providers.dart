@@ -1,14 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:rabbaanii_portal/models/user/login.dart';
 import 'package:rabbaanii_portal/res/environment_config.dart';
+import 'package:rabbaanii_portal/routing/app_router.dart';
 import 'package:rabbaanii_portal/utils/logging_interceptor.dart';
 import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:rabbaanii_portal/utils/response_interceptor.dart';
+import 'package:rabbaanii_portal/utils/rest_exception.dart';
+import 'package:rabbaanii_portal/utils/session_guard.dart';
 import 'package:rabbaanii_portal/utils/shared_preferences_helper.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,9 +40,58 @@ Login? getCurrentUser(GetCurrentUserRef ref) {
 }
 
 @Riverpod(keepAlive: true)
+Dio sessionProbeDio(SessionProbeDioRef ref) {
+  final dio = Dio();
+  dio.options.headers['Content-Type'] = 'application/json';
+  dio.options.baseUrl = EnvironmentConfig.baseUrl;
+  dio.options.connectTimeout = const Duration(seconds: 10);
+  dio.options.receiveTimeout = const Duration(seconds: 10);
+  dio.options.sendTimeout = const Duration(seconds: 10);
+  return dio;
+}
+
+@Riverpod(keepAlive: true)
+SessionGuard sessionGuard(SessionGuardRef ref) {
+  return SessionGuard(
+    pref: ref.watch(sharedPreferencesHelperProvider),
+    probe: (key) => _periksaKunciSesi(ref, key),
+    redirect: () => _arahkanKeLogin(ref),
+  );
+}
+
+Future<bool> _periksaKunciSesi(SessionGuardRef ref, String key) async {
+  final response =
+      await ref.read(sessionProbeDioProvider).get<Map<String, dynamic>>(
+    'profile/dataaccountwali.php',
+    queryParameters: <String, dynamic>{'key': key},
+  );
+  final body = response.data;
+  if (body == null) return true;
+  if (RestException.isUnknownSessionMessage(body['msg']?.toString())) {
+    return false;
+  }
+  if (body['errCode']?.toString() == RestException.RESPONSE_USER_NOT_FOUND) {
+    return false;
+  }
+  return true;
+}
+
+Future<void> _arahkanKeLogin(SessionGuardRef ref) async {
+  try {
+    final router = ref.read(goRouterProvider);
+    final path = router.routerDelegate.currentConfiguration.uri.path;
+    if (path.startsWith('/login')) return;
+    router.goNamed(AppRoute.login.name);
+  } catch (e) {
+    debugPrint('Gagal mengarahkan pengguna ke layar login: $e');
+  }
+}
+
+@Riverpod(keepAlive: true)
 Dio dio(DioRef ref) {
   final dio = Dio();
-  dio.interceptors.add(ResponseInterceptor());
+  dio.interceptors
+      .add(ResponseInterceptor(guard: ref.read(sessionGuardProvider)));
   // Add custom error handling interceptor
   // dio.interceptors.add(
   //   InterceptorsWrapper(

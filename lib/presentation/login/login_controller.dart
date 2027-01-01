@@ -40,8 +40,23 @@ class LoginController extends _$LoginController {
     // Always write device-token slot; coalesce to empty string so
     // shared_preferences.setString never throws ArgumentError on null (web case).
     await pref.setString(AppConstant.keyDeviceToken, token ?? '');
+    ref.read(sessionGuardProvider).markSessionSaved();
     ref.invalidate(getCurrentUserProvider);
     ref.invalidate(goRouterProvider);
+  }
+
+  /// Memulihkan sesi tersimpan setelah server memastikan kuncinya masih dikenal.
+  ///
+  /// Sesi yang dipakai aplikasi adalah `login_session`; sesi yang diingat
+  /// ("Ingat Saya") hanya cadangan. Setelah sesi tervalidasi, sesi yang sama
+  /// ditulis ke `login_session` supaya `login_session` tidak lagi berisi kunci
+  /// lama. Sesi yang tidak dikenal server dibuang seluruhnya.
+  Future<bool> restoreSession() async {
+    final pulih = await ref.read(sessionGuardProvider).restoreSession();
+    if (!pulih) {
+      ref.invalidate(getCurrentUserProvider);
+    }
+    return pulih;
   }
 
   Future<void> _saveRememberedSession(

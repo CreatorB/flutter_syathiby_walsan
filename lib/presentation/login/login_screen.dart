@@ -47,6 +47,7 @@ class LoginScreen extends HookConsumerWidget {
     }, []);
 
     useEffect(() {
+      ref.read(loginControllerProvider.notifier).restoreSession();
       if (savedRememberMe == true) {
         if (savedPhone != null) phoneNumberController.text = savedPhone;
         rememberMe.value = true;

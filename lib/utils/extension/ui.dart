@@ -3,19 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:rabbaanii_portal/di/providers.dart';
-import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/routing/app_router.dart';
 import 'package:rabbaanii_portal/utils/extension/color.dart';
 import 'package:rabbaanii_portal/utils/extension/typography.dart';
-import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:rabbaanii_portal/utils/rest_exception.dart';
 import 'package:toastification/toastification.dart';
 
 void clearSessionAndRedirectToLogin(BuildContext context) {
   final container = ProviderScope.containerOf(context);
-  final pref = container.read(sharedPreferencesHelperProvider);
-  pref.remove(AppConstant.keyLoginSession);
-  RememberedSession(pref).clear();
+  container.read(sessionGuardProvider).clearStoredSession();
   context.goNamed(AppRoute.login.name);
 }
 

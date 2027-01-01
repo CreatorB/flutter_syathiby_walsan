@@ -4,12 +4,20 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:rabbaanii_portal/models/response_entity.dart';
 import 'package:rabbaanii_portal/utils/rest_exception.dart';
+import 'package:rabbaanii_portal/utils/session_guard.dart';
 
 const String _sessionExpiredMessage = 'Sesi tidak valid atau telah kadaluarsa';
 
 class ResponseInterceptor extends Interceptor {
+  ResponseInterceptor({this.guard});
+
+  final SessionGuard? guard;
+
   @override
-  void onResponse(Response response, ResponseInterceptorHandler handler) {
+  Future<void> onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) async {
     try {
       if (response.requestOptions.path.contains('gettokenwali')) {
         debugPrint('[ResponseInterceptor] Skipping gettokenwali path');
@@ -35,7 +43,7 @@ class ResponseInterceptor extends Interceptor {
 
       var data = response.data;
       debugPrint('[ResponseInterceptor] Raw data type: ${data.runtimeType}');
-      
+
       if (data is String) {
         data = data.replaceAll(RegExp(r'<[^>]*>'), '').trim();
         debugPrint('[ResponseInterceptor] String data after clean: $data');
@@ -46,14 +54,29 @@ class ResponseInterceptor extends Interceptor {
         final mapData = Map<String, dynamic>.from(data);
         final responseData = ResponseEntity.fromJson(mapData);
         debugPrint('[ResponseInterceptor] ResponseEntity parsed - errCode: ${responseData.errCode}, msg: ${responseData.msg}');
+        if (RestException.isUnknownSessionMessage(responseData.msg)) {
+          debugPrint('[ResponseInterceptor] Pesan User Not Found - sesi tidak valid');
+          await _handleUnknownSession();
+          throw SessionExpiredException(_sessionExpiredMessage);
+        }
         switch (responseData.errCode) {
           case RestException.RESPONSE_SUCCESS:
             debugPrint('[ResponseInterceptor] SUCCESS case - extracting data');
-            response.data = responseData.data ?? mapData;
+            if (responseData.data == null) {
+              if (await _isSessionUnknownToServer()) {
+                debugPrint('[ResponseInterceptor] Sukses tanpa data - sesi tidak valid');
+                await _handleUnknownSession();
+                throw SessionExpiredException(_sessionExpiredMessage);
+              }
+              response.data = mapData;
+            } else {
+              response.data = responseData.data;
+            }
             handler.next(response);
             break;
           case RestException.RESPONSE_USER_NOT_FOUND:
             debugPrint('[ResponseInterceptor] USER_NOT_FOUND case - throwing SessionExpiredException');
+            await _handleUnknownSession();
             throw SessionExpiredException(_sessionExpiredMessage);
           case RestException.RESPONSE_ERROR:
             debugPrint('[ResponseInterceptor] ERROR case - msg: ${responseData.msg}');
@@ -90,14 +113,29 @@ class ResponseInterceptor extends Interceptor {
           final mapData = Map<String, dynamic>.from(jsonData);
           final responseData = ResponseEntity.fromJson(mapData);
           debugPrint('[ResponseInterceptor] ResponseEntity parsed - errCode: ${responseData.errCode}');
+          if (RestException.isUnknownSessionMessage(responseData.msg)) {
+            debugPrint('[ResponseInterceptor] Pesan User Not Found - sesi tidak valid');
+            await _handleUnknownSession();
+            throw SessionExpiredException(_sessionExpiredMessage);
+          }
           switch (responseData.errCode) {
             case RestException.RESPONSE_SUCCESS:
               debugPrint('[ResponseInterceptor] SUCCESS case - extracting data');
-              response.data = responseData.data ?? mapData;
+              if (responseData.data == null) {
+                if (await _isSessionUnknownToServer()) {
+                  debugPrint('[ResponseInterceptor] Sukses tanpa data - sesi tidak valid');
+                  await _handleUnknownSession();
+                  throw SessionExpiredException(_sessionExpiredMessage);
+                }
+                response.data = mapData;
+              } else {
+                response.data = responseData.data;
+              }
               handler.next(response);
               break;
             case RestException.RESPONSE_USER_NOT_FOUND:
               debugPrint('[ResponseInterceptor] USER_NOT_FOUND case - throwing SessionExpiredException');
+              await _handleUnknownSession();
               throw SessionExpiredException(_sessionExpiredMessage);
             case RestException.RESPONSE_ERROR:
               debugPrint('[ResponseInterceptor] ERROR case');
@@ -154,6 +192,22 @@ class ResponseInterceptor extends Interceptor {
         debugPrint('[ResponseInterceptor] Non-RestException - rethrowing: $e');
         rethrow;
       }
+    }
+  }
+
+  Future<bool> _isSessionUnknownToServer() async {
+    final sessionGuard = guard;
+    if (sessionGuard == null) return false;
+    final key = sessionGuard.storedKey;
+    if (key == null) return false;
+    return !(await sessionGuard.isSessionKnown(key));
+  }
+
+  Future<void> _handleUnknownSession() async {
+    try {
+      await guard?.handleUnknownSession();
+    } catch (e) {
+      debugPrint('[ResponseInterceptor] Gagal membersihkan sesi: $e');
     }
   }
 }
