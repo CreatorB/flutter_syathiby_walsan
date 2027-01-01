@@ -20,7 +20,7 @@ void main() {
     final helper = await _helper(<String, Object>{});
     final remembered = RememberedSession(helper);
 
-    final login = const Login(
+    const login = Login(
       key: 'aaaaaaaabbbbbbbbccccccccdddddddd',
       user: '08123456789',
       master: '08123456789',
