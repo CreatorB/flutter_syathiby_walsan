@@ -11,7 +11,7 @@ class RememberedSession {
 
   String? get phone => _pref.getString(AppConstant.keySavedPhone);
 
-  String? get token => _sessionKey(rememberedSession);
+  String? get token => sessionKey(rememberedSession);
 
   Map<String, dynamic>? get rememberedSession {
     try {
@@ -30,13 +30,13 @@ class RememberedSession {
     } catch (_) {
       active = null;
     }
-    if (_sessionKey(active) != null) return active;
+    if (sessionKey(active) != null) return active;
     final remembered = rememberedSession;
-    if (_sessionKey(remembered) != null) return remembered;
+    if (sessionKey(remembered) != null) return remembered;
     return null;
   }
 
-  static String? _sessionKey(Map<String, dynamic>? session) {
+  static String? sessionKey(Map<String, dynamic>? session) {
     final value = session?['key']?.toString().trim() ?? '';
     if (value.isEmpty || value.toLowerCase() == 'null') return null;
     return value;
