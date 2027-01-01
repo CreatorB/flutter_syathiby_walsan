@@ -13,6 +13,7 @@ import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/routing/app_router.dart';
 import 'package:rabbaanii_portal/utils/extension/color.dart';
 import 'package:rabbaanii_portal/utils/extension/ui.dart';
+import 'package:rabbaanii_portal/utils/validasi_password.dart';
 import 'package:versionarte/versionarte.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../generated/assets.gen.dart';
@@ -122,12 +123,8 @@ Image.asset(
                         ),
                       ),
                     ),
-                    validator: FormBuilderValidators.compose(
-                      [
-                        FormBuilderValidators.required(),
-                        FormBuilderValidators.minLength(6),
-                      ],
-                    ),
+                    validator: (nilai) =>
+                        validasiPasswordWajibIsi(nilai, pesan: 'Password wajib diisi'),
                   ),
                   const Gap(12),
                   Row(

@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:rabbaanii_portal/models/user/forgot_password_result.dart';
 import 'package:rabbaanii_portal/presentation/forgot/forgot_controller.dart';
 import 'package:rabbaanii_portal/utils/extension/ui.dart';
+import 'package:rabbaanii_portal/utils/validasi_password.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Reset kata sandi wali, dua langkah:
@@ -140,10 +141,10 @@ class ForgotScreen extends HookConsumerWidget {
                           ),
                         ),
                         obscureText: true,
-                        validator: FormBuilderValidators.compose([
-                          FormBuilderValidators.required(),
-                          FormBuilderValidators.minLength(6),
-                        ]),
+                        validator: (nilai) => validasiPasswordWajibIsi(
+                          nilai,
+                          pesan: 'Kata sandi baru wajib diisi',
+                        ),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(

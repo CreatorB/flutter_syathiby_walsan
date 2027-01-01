@@ -9,6 +9,7 @@ import 'package:rabbaanii_portal/l10n/string_hardcoded.dart';
 import 'package:rabbaanii_portal/models/student/siswa.dart';
 import 'package:rabbaanii_portal/presentation/register/register_controller.dart';
 import 'package:rabbaanii_portal/utils/extension/ui.dart';
+import 'package:rabbaanii_portal/utils/validasi_password.dart';
 import 'package:rabbaanii_portal/utils/widgets/wali_info_banner.dart';
 
 class RegisterScreen extends HookConsumerWidget {
@@ -164,12 +165,8 @@ class RegisterScreen extends HookConsumerWidget {
                   ),
                 ),
               ),
-              validator: FormBuilderValidators.compose(
-                [
-                  FormBuilderValidators.required(),
-                  FormBuilderValidators.minLength(6),
-                ],
-              ),
+              validator: (nilai) =>
+                  validasiPasswordWajibIsi(nilai, pesan: 'Password wajib diisi'),
             ),
             const Gap(16),
             FilledButton(
