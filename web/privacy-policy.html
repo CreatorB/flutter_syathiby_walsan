@@ -21,7 +21,9 @@
              background:var(--hijau-muda); color:var(--hijau); border-radius:50%; font-size:13px; margin-right:8px; }
   p { margin:0 0 10px; }
   ul { margin:0 0 10px; padding-left:20px; }
+  ol { margin:0 0 10px; padding-left:22px; }
   li { margin-bottom:6px; }
+  a { color:var(--hijau); }
   .kaki { margin-top:22px; padding:14px 16px; background:var(--hijau-muda); border-radius:10px; font-size:13px; }
   .kaki strong { color:var(--hijau); }
   footer { margin-top:24px; font-size:12px; color:var(--teks-lembut); text-align:center; }
@@ -33,80 +35,104 @@
   <div class="kepala">
     <h1>Kebijakan Privasi</h1>
     <p>Aplikasi Walsan — Portal Wali Syathiby</p>
-    <p>Ma'had Tahfizh al-Qur'an al-Imam as-Syathiby, Cileungsi, Bogor</p>
-    <p>Terakhir diperbarui: 29 November 2026</p>
+    <p>Ma'had Tahfizh Al-Qur'an Al-Imam Asy-Syathiby, Cileungsi, Bogor</p>
+    <p>Berlaku sejak: 1 Januari 2027 — Versi 2.0</p>
   </div>
 
   <div class="kartu">
-    <h2><span>1</span>Pendahuluan</h2>
-    <p>Aplikasi Walsan (selanjutnya disebut "Aplikasi") adalah aplikasi portal orang tua/wali yang disediakan oleh Ma'had Tahfizh al-Qur'an al-Imam as-Syathiby, Cileungsi, Bogor (selanjutnya disebut "Aplikasi") untuk memantau perkembangan Santri/anak di pesantren. Kebijakan Privasi ini menjelaskan data apa saja yang kami kumpulkan, bagaimana kami menggunakannya, dan hak-hak Anda sebagai pengguna.</p>
+    <p><strong>Ma'had Tahfizh Al-Qur'an Al-Imam Asy-Syathiby</strong> ("Ma'had" atau "kami") adalah lembaga pendidikan tahfizh dan diniyyah jenjang SMP dan SMA yang beroperasi di Kp. Tengah, Cileungsi, Kabupaten Bogor, Jawa Barat 16820. Ma'had bertindak sebagai pengendali data pribadi atas data yang dikumpulkan melalui layanan yang kami sediakan.</p>
 
-    <h2><span>2</span>Data yang Kami Kumpulkan</h2>
-    <p>Untuk keperluan layanan, kami mengumpulkan data-data berikut melalui input wali dan input dari sistem internal pesantren:</p>
+    <p><strong>Berlaku sejak: 1 Januari 2027. Versi 2.0</strong> (menggantikan kebijakan versi Februari 2024).</p>
+
+    <h2><span>1</span>Layanan yang dicakup</h2>
+    <p>Kebijakan ini berlaku untuk:</p>
+    <ol>
+      <li>Situs web <code>syathiby.id</code>.</li>
+      <li>Aplikasi Android <strong>Syathiby</strong> (<code>id.syathiby.app</code>) untuk tenaga pengajar dan karyawan.</li>
+      <li>Aplikasi Android <strong>Walsan</strong> (<code>walsan.syathiby.id</code>) untuk wali santri.</li>
+      <li>Versi web kedua aplikasi di <code>aplikasi.syathiby.id/web</code> dan <code>walsan.syathiby.id</code>.</li>
+      <li>Portal pendaftaran PSB di <code>psb.syathiby.id</code> untuk calon santri.</li>
+    </ol>
+
+    <h2><span>2</span>Data yang kami kumpulkan</h2>
+    <p><strong>a. Data yang Anda berikan sendiri.</strong> Nama lengkap, NIP/NUPTD/NIS/NISN, NIK, nama orang tua atau wali dan hubungan keluarga, alamat, nomor telepon dan WhatsApp, alamat email, nama pengguna, kata sandi (disimpan dalam bentuk ringkasan/hash, bukan sebagai teks biasa), foto profil, berkas yang Anda unggah (misalnya foto KTP orang tua atau bukti transfer), dan isian formulir seperti permintaan izin, absensi, serta penilaian hafalan dan dzikir.</p>
+
+    <p><strong>b. Data yang dikumpulkan otomatis.</strong> Model perangkat, merek perangkat, versi sistem operasi, nama dan versi aplikasi, platform, jenis perangkat (fisik atau emulator), bahasa dan zona waktu perangkat, pengenal perangkat, token notifikasi push, log galat aplikasi, waktu akses, dan alamat IP. Walsan tidak mengirim pengenal perangkat, sedangkan aplikasi staff mengirimkannya untuk keperluan catatan keamanan.</p>
+
+    <p><strong>c. Data dari sensor dan izin perangkat.</strong></p>
     <ul>
-      <li>Data profil wali: nama lengkap, alamat email, nomor telepon/WhatsApp, dan password (disimpan terenkripsi).</li>
-      <li>Data anak/Santri: nama lengkap, kelas, asrama, dan foto profil (diambil dari sistem internal pesantren).</li>
-      <li>Data izin: tanggal, jenis izin, alasan, lampiran foto, dan status persetujuan.</li>
-      <li>Data kesehatan: catatan kunjungan klinik, obat yang diberikan, dan diagnosa umum.</li>
-      <li>Data pelanggaran: catatan pelanggaran dan poin yang diberikan.</li>
-      <li>Data tahfidz: progress hafalan Al-Qur'an, muroja'ah, dan nilai tasmi'.</li>
-      <li>Data absensi makan dan tap izin (jam keluar/masuk).</li>
-      <li>Data saldo dan top-up kantin: nama anak, nomor HP wali, nama pengirim, rekening tujuan, tanggal transfer, nominal, catatan, serta foto bukti transfer yang diunggah wali.</li>
-      <li>Token notifikasi Firebase Cloud Messaging (FCM) untuk pengiriman notifikasi push ke perangkat Anda.</li>
+      <li><strong>Lokasi (GPS)</strong>: dipakai saat absensi untuk memastikan kehadiran berada di area sekolah pada jam yang ditentukan. Mode absensi Wi-Fi dikenali dari koordinat khusus yang dikombinasikan dengan pemeriksaan alamat IP publik Anda, dan tidak memakai nama jaringan (SSID).</li>
+      <li><strong>Alamat IP publik</strong>: dikirim ke layanan pembacaan IP pihak ketiga (ipify.org, ipapi.co, api.ip.sb) untuk memeriksa apakah Anda berada di jaringan Wi-Fi sekolah saat absensi. Alamat IP tersebut tidak disimpan oleh layanan tersebut.</li>
+      <li><strong>Kamera dan berkas galeri</strong>: dipakai bila Anda memilih mengunggah foto berkas atau bukti. Mikrofon dipakai hanya untuk rekaman yang Anda mulai sendiri.</li>
+      <li><strong>Sidik jari atau biometrik (aplikasi staff)</strong>: bila Anda mengaktifkannya, biometrik hanya dipakai sebagai konfirmasi lokal di perangkat Anda dan tidak dikirim ke server.</li>
+      <li><strong>Penyimpanan lokal aplikasi</strong>: menyimpan token sesi agar Anda tidak perlu login ulang. Jika Anda memilih opsi "ingat saya", kredensial login disimpan di perangkat Anda agar tidak perlu mengetik ulang.</li>
     </ul>
 
-    <h2><span>3</span>Tujuan Penggunaan Data</h2>
-    <p>Data yang dikumpulkan digunakan untuk:</p>
-    <ul>
-      <li>Autentikasi wali agar hanya wali sah yang dapat mengakses data anaknya.</li>
-      <li>Menampilkan progress pendidikan, kesehatan, dan pelanggaran anak secara real-time.</li>
-      <li>Mengirim notifikasi push terkait izin, pelanggaran, dan informasi penting pesantren.</li>
-      <li>Memfasilitasi pengajuan izin, penjemputan, dan komunikasi wali dengan pesantren.</li>
-      <li>Menyusun laporan berkala untuk wali dan manajemen pesantren.</li>
-      <li>Memproses pengajuan top-up saldo kantin anak dan menampilkan riwayatnya kepada wali.</li>
-    </ul>
-    <h2><span>4</span>Layanan Pihak Ketiga</h2>
-    <p>Aplikasi menggunakan layanan pihak ketiga terpercaya untuk menyediakan fitur tertentu. Pihak ketiga tersebut hanya menerima data minimum yang diperlukan untuk layanannya:</p>
-    <ul>
-      <li>Google Firebase Authentication - untuk autentikasi wali (email dan password).</li>
-      <li>Google Firebase Cloud Messaging (FCM) - untuk mengirim notifikasi push ke perangkat wali. FCM memerlukan token perangkat yang dihasilkan oleh Google Play Services.</li>
-      <li>Google Analytics for Firebase (opsional, jika diaktifkan) - statistik penggunaan aplikasi anonim.</li>
-    </ul>
-    <p>Kami TIDAK menjual, menyewakan, atau membagikan data wali atau Santri kepada pihak ketiga untuk keperluan pemasaran atau periklanan.</p>
+    <p><strong>d. Data kehadiran dan akademik.</strong> Catatan absensi (waktu, metode, lokasi, alasan), izin keluar-masuk, transaksi kantin, jadwal pelajaran, pengumuman, serta rekap hafalan, dzikir, nilai, kesehatan, dan pelanggaran.</p>
 
-    <h2><span>5</span>Hak Anda sebagai Wali</h2>
-    <p>Sebagai wali, Anda memiliki hak-hak berikut:</p>
+    <h2><span>3</span>Tujuan penggunaan data</h2>
     <ul>
-      <li>Hak akses: Anda dapat melihat semua data anak Anda yang tersimpan di Aplikasi.</li>
-      <li>Hak koreksi: Anda dapat menghubungi pesantren untuk memperbaiki data wali yang tidak akurat.</li>
-      <li>Hak hapus: Anda dapat mengajukan permintaan untuk menghapus akun wali. Setelah akun dihapus, data wali dan akses ke data anak akan dinonaktifkan, namun data historis pesantren (akademik, pelanggaran) tetap disimpan sesuai kebijakan internal pesantren.</li>
-      <li>Hak menarik persetujuan: Anda dapat berhenti menggunakan Aplikasi kapan saja dengan menghapus Aplikasi dari perangkat Anda.</li>
-      <li>Hak bertanya: Anda dapat menghubungi Kami untuk pertanyaan apapun terkait data pribadi (kontak di bagian 9).</li>
+      <li>Menyediakan, memelihara, dan meningkatkan layanan.</li>
+      <li>Memverifikasi kehadiran (absensi) dan menerapkan aturan Ma'had.</li>
+      <li>Memproses izin, penggantian kelas, dan layanan untuk wali.</li>
+      <li>Mengirim pengumuman dan notifikasi penting.</li>
+      <li>Menjaga keamanan akun dan mencatat aktivitas penting.</li>
+      <li>Menyusun laporan administrasi dan rekap yang dibutuhkan sekolah.</li>
+      <li>Meningkatkan kualitas aplikasi dan layanan.</li>
     </ul>
 
-    <h2><span>6</span>Penyimpanan dan Keamanan Data</h2>
-    <p>Data disimpan di server internal Ma'had (pusat data Ma'had Tahfizh al-Qur'an al-Imam as-Syathiby) yang terletak di Cileungsi, Bogor, Indonesia. Kami menerapkan langkah-langkah keamanan berikut untuk melindungi data Anda:</p>
+    <h2><span>4</span>Pihak ketiga</h2>
+    <p>Kami tidak menjual, menukar, atau menyewakan data pribadi Anda. Data hanya dibagikan kepada:</p>
     <ul>
-      <li>Password wali disimpan dalam bentuk hash terenkripsi (bukan plaintext).</li>
-      <li>Koneksi antara Aplikasi dan server menggunakan HTTPS/TLS.</li>
-      <li>Akses ke server dibatasi hanya untuk staff pesantren yang berwenang.</li>
-      <li>Backup database dilakukan secara berkala untuk mencegah kehilangan data.</li>
+      <li><strong>Google</strong>: Firebase Cloud Messaging untuk notifikasi push, Firebase Crashlytics untuk laporan galat aplikasi, Google Maps untuk menampilkan peta lokasi, dan Google Play Services sebagai layanan dasar perangkat.</li>
+      <li><strong>Brevo</strong>: mengirim email kode verifikasi saat wali lupa kata sandi.</li>
+      <li><strong>Layanan pembacaan IP pihak ketiga</strong> (ipify.org, ipapi.co, api.ip.sb): memeriksa alamat IP publik saat absensi mode Wi-Fi.</li>
+      <li><strong>Penyedia jadwal sholat, kalender hijriah, dan audios Al-Qur'an</strong> (equran.id, use.apiindonesia.id, cdn.islamic.network), serta konten dari <code>syathiby.id</code>, untuk mengisi fitur doa, jadwal, dan materi di aplikasi.</li>
+      <li><strong>Google Play Store</strong>: statistik pemasangan dan pembaruan yang dikumpulkan Google sebagai toko aplikasi.</li>
+      <li><strong>Penyedia hosting dan server</strong> yang menyimpan data aplikasi (VPS HestiaCP dan cPanel), terikat kewajiban kerahasiaan.</li>
+      <li><strong>Plugin WordPress</strong> di situs kami: Elementor untuk tampilan halaman dan Complianz untuk banner persetujuan cookie. Plugin tersebut tidak menerima data pribadi Anda.</li>
+      <li><strong>Pejabat berwenang atau pihak lain</strong> berdasarkan persetujuan Anda atau kewajiban hukum.</li>
     </ul>
-    <p>Data anak akan disimpan selama anak terdaftar sebagai Santri aktif di pesantren dan akan diarsipkan setelah anak lulus atau keluar sesuai kebijakan internal pesantren.</p>
 
-    <h2><span>7</span>Anak di Bawah 13 Tahun</h2>
-    <p>Aplikasi ini tidak ditujukan untuk digunakan langsung oleh anak di bawah 13 tahun. Semua data anak dikelola melalui wali sah (orang tua/wali yang berwenang). Dengan menggunakan Aplikasi ini, Anda sebagai wali menyatakan bahwa Anda adalah orang tua/wali sah dari anak yang datanya ditampilkan.</p>
+    <h2><span>5</span>Cookie</h2>
+    <p>Situs kami menggunakan cookie esensial (sesi login panel dan banner persetujuan cookie) serta cookie teknis dari penyedia jaringan untuk keamanan. Sebelum Anda menyetujui cookie, banner memblokir cookie non-esensial. Tidak ada cookie iklan pihak ketiga yang memprofilkan Anda. API yang dipakai aplikasi tidak memakai cookie. Cookie dapat Anda hapus atau atur melalui pengaturan browser.</p>
 
-    <h2><span>8</span>Perubahan Kebijakan Privasi</h2>
-    <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan perubahan praktik atau karena alasan operasional, hukum, atau regulasi. Versi terbaru selalu tersedia di halaman ini. Perubahan material akan dikomunikasikan melalui notifikasi dalam Aplikasi atau saluran komunikasi pesantren.</p>
-
-    <h2><span>9</span>Hubungi Kami</h2>
-    <p>Jika Anda memiliki pertanyaan, keluhan, atau permintaan terkait Kebijakan Privasi atau data pribadi Anda, silakan hubungi kami melalui:</p>
+    <h2><span>6</span>Retensi dan penghapusan</h2>
     <ul>
-      <li>Lembaga: Ma'had Tahfizh al-Qur'an al-Imam as-Syathiby</li>
-      <li>Alamat: Cileungsi, Kabupaten Bogor, Jawa Barat, Indonesia</li>
-      <li>Website: syathiby.id</li>
-      <li>Email dan nomor kontak resmi: tersedia di website resmi Ma'had.</li>
+      <li>Data akun dan data akademik disimpan selama Anda masih terhubung dengan Ma'had (tenaga pengajar, karyawan, atau wali santri) dan selama periode arsip yang diperlukan untuk keperluan administrasi sekolah.</li>
+      <li>Data absensi, izin, dan rekap disimpan sesuai kebutuhan administrasi dan rekap sekolah; data absensi yang tidak lagi terhubung dihapus ke arsip, bukan dibuang.</li>
+      <li>Berkas yang Anda unggah (foto berkas, bukti transfer, dan sejenisnya) dihapus dari server paling lama 3 bulan setelah diunggah, sementara catatan auditnya tetap disimpan.</li>
+      <li>Catatan aktivitas dan log teknis dibersihkan secara berkala (catatan aktivitas yang berhasil disimpan sekitar 1 tahun).</li>
+      <li>Permintaan penghapusan, koreksi, atau penyalinan data dapat diajukan melalui kontak di bagian 11. Pengajuan diproses manual oleh pengelola Ma'had.</li>
+    </ul>
+
+    <h2><span>7</span>Keamanan</h2>
+    <p>Seluruh layanan memakai HTTPS. Kata sandi disimpan dalam bentuk ringkasan (hash) dan tidak ditampilkan kembali kepada siapa pun. Akses dibatasi berdasarkan peran, aktivitas penting tercatat pada log audit, dan data dicadangkan secara berkala. Tidak ada metode penyimpanan atau pengiriman yang 100% aman; bila terjadi insiden yang berdampak pada data Anda, kami akan memberitahukan pihak terdampak sesuai kewajiban hukum.</p>
+
+    <h2><span>8</span>Privasi anak</h2>
+    <p>Sebagian data yang kami proses adalah data santri (anak di bawah 18 tahun): identitas, NIK orang tua, alamat, foto, serta data kehadiran, hafalan, dan kesehatan. Data tersebut dikumpulkan dalam rangka pendidikan atas nama orang tua atau wali yang menjadi pemohon akun. Pada pendaftaran PSB, orang tua atau wali menyatakan sebagai penanggung jawab dan menyetujui pemrosesan data tersebut ketika mengisi dan mengirim formulir. Kami tidak menggunakan data anak untuk iklan, profilasi, atau penjualan data. Orang tua atau wali dapat meminta koreksi atau penghapusan data anak melalui kontak di bagian 11.</p>
+
+    <h2><span>9</span>Hak Anda</h2>
+    <p>Anda berhak:</p>
+    <ol>
+      <li>melihat data yang kami simpan tentang Anda;</li>
+      <li>memperbaikinya bila tidak akurat;</li>
+      <li>meminta penghapusan data;</li>
+      <li>menarik persetujuan yang sebelumnya Anda berikan;</li>
+      <li>membatasi sebagian pemrosesan data; dan</li>
+      <li>meminta salinan data dalam format yang dapat dibaca.</li>
+    </ol>
+    <p>Pengajuan dikirim ke surel pada bagian 11 dan kami proses paling lambat 30 hari kerja. Sebagian data dapat Anda ubah sendiri melalui aplikasi.</p>
+
+    <h2><span>10</span>Perubahan kebijakan</h2>
+    <p>Kami dapat memperbarui kebijakan ini sesuai kebutuhan. Tanggal berlaku dan nomor versi tertera di bagian atas halaman ini. Perubahan penting kami memberitahukan melalui aplikasi atau situs. Versi sebelumnya dapat diminta kepada kami.</p>
+
+    <h2><span>11</span>Kontak</h2>
+    <ul>
+      <li>Surel: <a href="mailto:syathibyofficial@gmail.com">syathibyofficial@gmail.com</a></li>
+      <li>Telepon atau WhatsApp: 08598601575</li>
+      <li>Situs: <a href="https://syathiby.id/kontak/">syathiby.id/kontak</a></li>
+      <li>Alamat: Kp. Tengah, Cileungsi, Kabupaten Bogor, Jawa Barat 16820, Indonesia</li>
     </ul>
 
     <div class="kaki"><strong>Dengan menggunakan Aplikasi Walsan, Anda menyetujui Kebijakan Privasi ini.</strong></div>
