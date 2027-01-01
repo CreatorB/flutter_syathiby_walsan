@@ -41,11 +41,6 @@ class LoginScreen extends HookConsumerWidget {
       return pref.getString(AppConstant.keySavedPhone);
     }, []);
 
-    final savedPassword = useMemoized(() {
-      final pref = ref.read(sharedPreferencesHelperProvider);
-      return pref.getString(AppConstant.keySavedPassword);
-    }, []);
-
     final savedRememberMe = useMemoized(() {
       final pref = ref.read(sharedPreferencesHelperProvider);
       return pref.getString(AppConstant.keyRememberMe) == 'true';
@@ -54,7 +49,6 @@ class LoginScreen extends HookConsumerWidget {
     useEffect(() {
       if (savedRememberMe == true) {
         if (savedPhone != null) phoneNumberController.text = savedPhone;
-        if (savedPassword != null) passwordController.text = savedPassword;
         rememberMe.value = true;
       } else if (FlavorConfig.isLocal) {
         if (LocalEnv.testPhone.isNotEmpty) {

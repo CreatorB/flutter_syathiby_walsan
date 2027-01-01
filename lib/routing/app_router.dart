@@ -31,8 +31,8 @@ import 'package:rabbaanii_portal/presentation/violation/detail_violation_screen.
 import 'package:rabbaanii_portal/presentation/violation/mukholif_detail_screen.dart';
 import 'package:rabbaanii_portal/presentation/violation/mukholif_search_screen.dart';
 import 'package:rabbaanii_portal/presentation/violation/violation_list_screen.dart';
-import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/utils/adaptive_scaffold.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:rabbaanii_portal/presentation/analytics/analytics_dashboard_screen.dart';
 
@@ -169,9 +169,9 @@ GoRouter goRouter(GoRouterRef ref) {
 
       Map<String, dynamic>? session;
       try {
-        session = ref
-            .read(sharedPreferencesHelperProvider)
-            .getObject<Map<String, dynamic>>(AppConstant.keyLoginSession);
+        session = RememberedSession(
+          ref.read(sharedPreferencesHelperProvider),
+        ).activeSession();
       } catch (_) {
         session = null;
       }

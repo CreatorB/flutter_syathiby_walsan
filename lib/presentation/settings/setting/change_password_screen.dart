@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:rabbaanii_portal/di/providers.dart';
 import 'package:rabbaanii_portal/l10n/string_hardcoded.dart';
 import 'package:rabbaanii_portal/utils/extension/ui.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
 
 import '../../../res/strings.dart';
 import '../../../routing/app_router.dart';
@@ -50,9 +51,9 @@ class ChangePasswordScreen extends HookConsumerWidget {
       if (result == null || !context.mounted) return;
       context.showSuccessMessage(result.msg);
 
-      await ref
-          .watch(sharedPreferencesHelperProvider)
-          .remove(AppConstant.keyLoginSession);
+      final pref = ref.watch(sharedPreferencesHelperProvider);
+      await pref.remove(AppConstant.keyLoginSession);
+      RememberedSession(pref).clear();
 
       if (!context.mounted) return;
       context.goNamed(AppRoute.login.name);

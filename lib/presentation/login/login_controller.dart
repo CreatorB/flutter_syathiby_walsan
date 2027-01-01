@@ -3,6 +3,7 @@ import 'package:rabbaanii_portal/models/service_injection.dart';
 import 'package:rabbaanii_portal/models/user/login.dart';
 import 'package:rabbaanii_portal/res/strings.dart';
 import 'package:rabbaanii_portal/routing/app_router.dart';
+import 'package:rabbaanii_portal/utils/remembered_session.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'login_controller.g.dart';
@@ -28,7 +29,7 @@ class LoginController extends _$LoginController {
     state = loginResult;
     final login = loginResult.valueOrNull?.firstOrNull;
     await _saveSession(login, token.valueOrNull);
-    await _saveCredentials(phoneNumber, password, rememberMe);
+    await _saveRememberedSession(login, phoneNumber, rememberMe);
     return login;
   }
 
@@ -43,16 +44,19 @@ class LoginController extends _$LoginController {
     ref.invalidate(goRouterProvider);
   }
 
-  Future<void> _saveCredentials(String phone, String password, bool rememberMe) async {
-    final pref = ref.read(sharedPreferencesHelperProvider);
-    if (rememberMe) {
-      await pref.setString(AppConstant.keyRememberMe, 'true');
-      await pref.setString(AppConstant.keySavedPhone, phone);
-      await pref.setString(AppConstant.keySavedPassword, password);
-    } else {
-      await pref.remove(AppConstant.keyRememberMe);
-      await pref.remove(AppConstant.keySavedPhone);
-      await pref.remove(AppConstant.keySavedPassword);
+  Future<void> _saveRememberedSession(
+    Login? login,
+    String phone,
+    bool rememberMe,
+  ) async {
+    final remembered = RememberedSession(
+      ref.read(sharedPreferencesHelperProvider),
+    );
+    if (!rememberMe) {
+      remembered.clear();
+      return;
     }
+    if (login == null) return;
+    await remembered.save(login: login, phone: phone);
   }
 }
