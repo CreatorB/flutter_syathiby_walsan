@@ -192,6 +192,12 @@ GoRouter goRouter(GoRouterRef ref) {
         return '/guest-news';
       }
 
+      final sessionGuard = ref.read(sessionGuardProvider);
+      if (!await sessionGuard.restoreSession()) {
+        ref.invalidate(getCurrentUserProvider);
+        return goingToLogin ? null : '/login';
+      }
+
       if (goingToGuest || goingToLogin) {
         return '/';
       }
