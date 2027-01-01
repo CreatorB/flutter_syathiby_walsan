@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -8,6 +7,7 @@ import 'package:rabbaanii_portal/di/providers.dart';
 import 'package:rabbaanii_portal/l10n/string_hardcoded.dart';
 import 'package:rabbaanii_portal/utils/extension/ui.dart';
 import 'package:rabbaanii_portal/utils/remembered_session.dart';
+import 'package:rabbaanii_portal/utils/validasi_password.dart';
 
 import '../../../res/strings.dart';
 import '../../../routing/app_router.dart';
@@ -97,16 +97,8 @@ class ChangePasswordScreen extends HookConsumerWidget {
                         ),
                       ),
                     ),
-                    // `FormBuilderValidators.min(6)` adalah validator ANGKA -- ia mencoba
-                    // mengurai isian sebagai bilangan lalu membandingkannya dengan 6.
-                    // Untuk kata sandi berupa huruf, penguraiannya gagal dan pesan
-                    // "Value must be greater than or equal to 6" SELALU muncul,
-                    // sehingga tidak ada satu wali pun yang bisa mengganti kata
-                    // sandinya. Yang benar `minLength`, yang memeriksa panjang teks.
-                    validator: FormBuilderValidators.compose([
-                      FormBuilderValidators.required(
-                          errorText: 'Password lama wajib diisi'),
-                    ]),
+                    validator: (nilai) =>
+                        validasiPasswordWajibIsi(nilai, pesan: 'Password lama wajib diisi'),
                   ),
                   const Gap(16),
                   TextFormField(
@@ -131,12 +123,8 @@ class ChangePasswordScreen extends HookConsumerWidget {
                         ),
                       ),
                     ),
-                    validator: FormBuilderValidators.compose([
-                      FormBuilderValidators.required(
-                          errorText: 'Password baru wajib diisi'),
-                      FormBuilderValidators.minLength(6,
-                          errorText: 'Password baru minimal 6 karakter'),
-                    ]),
+                    validator: (nilai) =>
+                        validasiPasswordWajibIsi(nilai, pesan: 'Password baru wajib diisi'),
                   ),
                   const Gap(16),
                   TextFormField(
@@ -165,15 +153,8 @@ class ChangePasswordScreen extends HookConsumerWidget {
                     // Konfirmasi sebelumnya TIDAK PERNAH dibandingkan dengan kata
                     // sandi baru -- salah ketik satu huruf tetap tersimpan, dan wali
                     // baru sadar saat gagal masuk berikutnya.
-                    validator: (nilai) {
-                      if (nilai == null || nilai.isEmpty) {
-                        return 'Konfirmasi password wajib diisi';
-                      }
-                      if (nilai != newPassword.text) {
-                        return 'Konfirmasi password tidak sama dengan password baru';
-                      }
-                      return null;
-                    },
+                    validator: (nilai) =>
+                        validasiKonfirmasiPassword(nilai, newPassword.text),
                   ),
                   const Gap(24),
                   FilledButton(
