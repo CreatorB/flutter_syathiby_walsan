@@ -119,14 +119,6 @@ void main() {
 
     await tester.pumpWidget(_aplikasi(container));
     await _pompa(tester);
-    // ignore: avoid_print
-    print('LOKASI: ' +
-        container
-            .read(goRouterProvider)
-            .routerDelegate
-            .currentConfiguration
-            .uri
-            .toString());
 
     expect(find.byType(LoginScreen), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
