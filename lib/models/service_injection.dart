@@ -1,10 +1,8 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:rabbaanii_portal/di/providers.dart';
 import 'package:rabbaanii_portal/models/notifikasi/notifikasi_service.dart';
 import 'package:rabbaanii_portal/models/cart/cart_service.dart';
 import 'package:rabbaanii_portal/models/change_schedule/change_schedule_service.dart';
-import 'package:rabbaanii_portal/models/days/days_service.dart';
 import 'package:rabbaanii_portal/models/event/event_service.dart';
 import 'package:rabbaanii_portal/models/fasting/fasting_service.dart';
 import 'package:rabbaanii_portal/models/health/health_service.dart';
@@ -15,11 +13,6 @@ import 'package:rabbaanii_portal/models/news/news_service.dart';
 import 'package:rabbaanii_portal/models/permit/permit_service.dart';
 import 'package:rabbaanii_portal/models/pickup/pickup_service.dart';
 import 'package:rabbaanii_portal/models/place/place_service.dart';
-import 'package:rabbaanii_portal/models/prayer/dhikr_service.dart';
-import 'package:rabbaanii_portal/models/prayer/hadith_service.dart';
-import 'package:rabbaanii_portal/models/prayer/murottal_service.dart';
-import 'package:rabbaanii_portal/models/prayer/prayer_time_service.dart';
-import 'package:rabbaanii_portal/models/prayer/quran_service.dart';
 import 'package:rabbaanii_portal/models/product/product_service.dart';
 import 'package:rabbaanii_portal/models/raw_material/raw_material_service.dart';
 import 'package:rabbaanii_portal/models/recap/recap_service.dart';
@@ -40,7 +33,6 @@ import 'package:rabbaanii_portal/models/user/user_service.dart';
 import 'package:rabbaanii_portal/models/violation/violation_service.dart';
 import 'package:rabbaanii_portal/models/wordpress/wp_api_service.dart';
 import 'package:rabbaanii_portal/presentation/payment/payment_service.dart';
-import 'package:rabbaanii_portal/res/flavor_config.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'allocation/allocation_service.dart';
@@ -242,32 +234,6 @@ JadwalRestInterface scheduleService(ScheduleServiceRef ref) {
 @Riverpod(keepAlive: true)
 CartRestInterface cartService(CartServiceRef ref) {
   return CartRestInterface(ref.watch(dioProvider));
-}
-
-// API from 3rd
-@Riverpod(keepAlive: true)
-QuranService quranService(QuranServiceRef ref) {
-  return QuranService(Dio());
-}
-
-@Riverpod(keepAlive: true)
-HadithService hadithService(HadithServiceRef ref) {
-  return HadithService(Dio());
-}
-
-@Riverpod(keepAlive: true)
-PrayerTimeService prayerTimeService(PrayerTimeServiceRef ref) {
-  return PrayerTimeService(Dio());
-}
-
-@Riverpod(keepAlive: true)
-DhikrService dhikrService(DhikrServiceRef ref) {
-  return DhikrService(Dio());
-}
-
-@Riverpod(keepAlive: true)
-MurottalService murottalService(MurottalServiceRef ref) {
-  return MurottalService(Dio());
 }
 
 @Riverpod(keepAlive: true)

@@ -1,19 +1,12 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:logger/logger.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:rabbaanii_portal/models/user/login.dart';
 import 'package:rabbaanii_portal/res/environment_config.dart';
-import 'package:rabbaanii_portal/res/flavor_config.dart';
 import 'package:rabbaanii_portal/res/strings.dart';
-import 'package:rabbaanii_portal/utils/debug_dio_interceptor.dart';
 import 'package:rabbaanii_portal/utils/logging_interceptor.dart';
 import 'package:rabbaanii_portal/utils/response_interceptor.dart';
 import 'package:rabbaanii_portal/utils/shared_preferences_helper.dart';
@@ -186,11 +179,6 @@ SharedPreferencesHelper sharedPreferencesHelper(
   SharedPreferencesHelperRef ref,
 ) {
   return SharedPreferencesHelper(ref.watch(sharedPreferencesProvider));
-}
-
-@Riverpod(keepAlive: true)
-AudioPlayer audioPlayer(AudioPlayerRef ref) {
-  return AudioPlayer();
 }
 
 @riverpod
