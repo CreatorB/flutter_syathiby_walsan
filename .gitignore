@@ -30,6 +30,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+pubspec_overrides.yaml
 
 # Symbolication related
 app.*.symbols
@@ -78,3 +79,13 @@ lib/**/*.riverpod.dart
 work/secrets/*
 !work/secrets/README.md
 !work/secrets/*.example
+
+# Salinan web/version.json saat build (lihat tool/set_build_stamp.py)
+assets/version.json
+
+# Konfigurasi agen lokal
+CLAUDE.md
+
+# Hasil rilis AAB per versi (jangan masuk repo public)
+release/
+*.aab
